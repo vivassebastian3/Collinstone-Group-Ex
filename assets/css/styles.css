@@ -332,59 +332,27 @@ button {
   flex-shrink: 0;
 }
 
-.nav-brand img.mark {
-  height: 34px;
+.nav-brand img.lockup {
+  height: 24px;
   width: auto;
   filter: brightness(0) invert(1);
-}
-.nav-brand img.wordmark {
-  height: 18px;
-  width: auto;
-  margin-top: 2px;
-  filter: brightness(0) invert(1);
-}
-
-/* The wordmark's own "C" is cropped off (logo-wordmark-trimmed.png) and the
-   mark icon — itself a stylized C — sits flush in its place, matching the
-   merged lockup used in the homepage hero and footer. The mark must keep
-   the same ~1.19x-taller-than-wordmark ratio used there, or the merge
-   looks visually different (too tall/thin) at the header's small scale. */
-.nav-brand--merged {
-  gap: 0;
-  align-items: flex-end;
-}
-
-.nav-brand--merged img.mark {
-  height: 21px;
-  margin-right: -0.06em;
 }
 
 .hero-brand {
   justify-content: center;
   margin-bottom: var(--space-3);
+  position: relative;
+  left: 50%;
+  /* Nudged right of true-center: the C mark's vertical bars make the
+     lockup read visually left-heavy at true center. */
+  transform: translateX(calc(-50% + 14px));
+  width: max-content;
 }
 
-.hero-brand img.mark {
-  height: clamp(100px, 18vw, 220px);
+.hero-brand img.lockup {
+  width: min(1040px, 82vw);
+  height: auto;
   filter: brightness(0) invert(1);
-}
-
-.hero-brand img.wordmark {
-  height: clamp(52px, 9.5vw, 112px);
-  filter: brightness(0) invert(1);
-}
-
-/* The wordmark's own "C" is cropped off (logo-wordmark-trimmed.png) and the
-   mark icon — itself a stylized C — sits flush in its place, so the two
-   read as a single "Collinstone Group" lockup instead of a repeated C. */
-.hero-brand--merged {
-  gap: 0;
-  align-items: flex-end;
-}
-
-.hero-brand--merged img.mark {
-  height: clamp(63px, 11.3vw, 133px);
-  margin-right: -0.06em;
 }
 
 .nav-actions {
@@ -577,21 +545,21 @@ button {
   width: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
-  background: var(--color-accent);
+  background: var(--color-pop);
 }
 .cursor-ring {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1.5px solid rgba(59, 130, 255, 0.5);
+  border: 1.5px solid rgba(255, 210, 63, 0.5);
   transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
 }
 .cursor-ring.is-active {
   width: 60px;
   height: 60px;
   margin: -30px 0 0 -30px;
-  background: rgba(59, 130, 255, 0.1);
-  border-color: var(--color-accent);
+  background: rgba(255, 210, 63, 0.1);
+  border-color: var(--color-pop);
 }
 
 body.has-custom-cursor,
@@ -627,14 +595,6 @@ body.has-custom-cursor button {
   text-transform: uppercase;
   color: var(--color-accent-text);
   margin-bottom: var(--space-5);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--color-accent);
-  border-radius: 2px;
 }
 
 .hero h1 {
@@ -1578,6 +1538,12 @@ section { padding-block: var(--space-9); }
   .split-head { grid-template-columns: 1fr; }
 }
 
+/* Balanced variant: keeps the side-by-side split, but vertically centers
+   both columns so their midpoints land on the same center line. */
+.split-head--balanced {
+  align-items: center;
+}
+
 /* =========================================================
    Contact page
    ========================================================= */
@@ -1671,9 +1637,7 @@ section { padding-block: var(--space-9); }
   .footer-top { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 
-.footer-brand .nav-brand img.mark { height: 30px; }
-.footer-brand .nav-brand img.wordmark { height: 16px; }
-.footer-brand .nav-brand--merged img.mark { height: 19px; }
+.footer-brand .nav-brand img.lockup { height: 21px; }
 
 .footer-brand p {
   margin-top: var(--space-4);
@@ -1711,22 +1675,16 @@ section { padding-block: var(--space-9); }
 
 .footer-giant {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   margin-top: var(--space-8);
   opacity: 0.9;
   transition: opacity 0.2s ease;
 }
 
-.footer-giant img.mark {
-  height: clamp(40px, 9.8vw, 119px);
+.footer-giant img.lockup {
+  height: clamp(45px, 10.85vw, 132px);
   width: auto;
-  margin-right: -0.06em;
-  filter: brightness(0) invert(1);
-}
-
-.footer-giant img.wordmark {
-  height: clamp(34px, 8.2vw, 100px);
   filter: brightness(0) invert(1);
 }
 
