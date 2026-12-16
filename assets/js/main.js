@@ -111,41 +111,6 @@
   }
 
   // ---------------------------------------------------------------------
-  // Custom cursor (desktop, fine pointer only)
-  // ---------------------------------------------------------------------
-  if (canHover && !prefersReduced) {
-    var dot = document.createElement("div");
-    var ring = document.createElement("div");
-    dot.className = "cursor-dot";
-    ring.className = "cursor-ring";
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    var ringX = 0, ringY = 0, mouseX = 0, mouseY = 0;
-
-    window.addEventListener("mousemove", function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = "translate3d(" + mouseX + "px," + mouseY + "px,0)";
-    });
-
-    var animateRing = function () {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.transform = "translate3d(" + ringX + "px," + ringY + "px,0)";
-      window.requestAnimationFrame(animateRing);
-    };
-    animateRing();
-
-    document.querySelectorAll("a, button, .card, .contact-card, .acc-trigger, .node").forEach(function (el) {
-      el.addEventListener("mouseenter", function () { ring.classList.add("is-active"); });
-      el.addEventListener("mouseleave", function () { ring.classList.remove("is-active"); });
-    });
-
-    document.body.classList.add("has-custom-cursor");
-  }
-
-  // ---------------------------------------------------------------------
   // Card tilt-on-hover
   // ---------------------------------------------------------------------
   if (canHover && !prefersReduced) {

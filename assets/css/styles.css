@@ -352,7 +352,6 @@ button {
 .hero-brand img.lockup {
   width: min(1040px, 82vw);
   height: auto;
-  filter: brightness(0) invert(1);
 }
 
 .nav-actions {
@@ -528,44 +527,6 @@ button {
   background: linear-gradient(90deg, var(--color-accent), var(--color-pop));
   z-index: 250;
   pointer-events: none;
-}
-
-/* Custom cursor (desktop, fine pointer) */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 260;
-  transform: translate3d(-100px, -100px, 0);
-}
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--color-pop);
-}
-.cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid rgba(255, 210, 63, 0.5);
-  transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
-}
-.cursor-ring.is-active {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  background: rgba(255, 210, 63, 0.1);
-  border-color: var(--color-pop);
-}
-
-body.has-custom-cursor,
-body.has-custom-cursor a,
-body.has-custom-cursor button {
-  cursor: none;
 }
 
 /* =========================================================
